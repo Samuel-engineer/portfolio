@@ -82,9 +82,6 @@ class FrontStack(Stack):
             # à appRoot dans amplify.yml
             environment_variables={
                     "AMPLIFY_MONOREPO_APP_ROOT": APP_ROOT,
-                    # Build/déploiement sautés si rien n'a changé sous portfolio/
-                    "AMPLIFY_DIFF_DEPLOY": "true",
-                    "AMPLIFY_DIFF_DEPLOY_ROOT": APP_ROOT,
                 },
         )
 
