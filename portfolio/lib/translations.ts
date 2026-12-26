@@ -1,4 +1,4 @@
-export const LANGUAGES = ["en", "fr"] as const
+﻿export const LANGUAGES = ["en", "fr"] as const
 export type Language = (typeof LANGUAGES)[number]
 
 const en = {
@@ -22,15 +22,15 @@ const en = {
   about: {
     title: "About Me",
     subtitle: "My background and journey",
-    status: "Work-study until 08/2026",
+    status: "Graduated engineer · Open to work",
     paragraphs: [
       "I'm an AI/ML engineer specialized in generative AI, multi-agent systems and MLOps. I like turning business needs into working prototypes, then making them reliable enough to ship.",
-      "I'm finishing the Big Data and Machine Learning track at EFREI Paris, after preparatory classes (MPSI / MP*) at INP-HB in Yamoussoukro. I currently work at SNCF Voyageurs on a voice assistant for train dashboards, and I spent four months at Asia Pacific University in Kuala Lumpur.",
+      "I graduated from EFREI Paris in Big Data and Machine Learning, after preparatory classes (MPSI / MP*) at INP-HB in Yamoussoukro. I just completed my work-study at SNCF Voyageurs, where I built a local voice assistant for train dashboards, and I spent four months at Asia Pacific University in Kuala Lumpur.",
       "Outside work I follow AI news, compete in data challenges (IA PAU), and play guitar. I'm preparing the AWS Certified Generative AI Developer Professional certification.",
     ],
     labels: { name: "Name", email: "Email", location: "Location", availability: "Availability" },
     location: "Île-de-France / Le Mans, France",
-    availability: "Open to opportunities from 09/2026",
+    availability: "Looking for a CDD or CDI from 09/2027, flexible on start date",
     download: "Download Resume",
   },
   skills: {
@@ -38,6 +38,7 @@ const en = {
     subtitle: "Tools I use to build AI systems",
     core: "core",
     coreSr: "Core skill:",
+    levels: ["Basics", "Working", "Proficient"] as [string, string, string],
     listLabel: "skills",
     categories: [
       { title: "GenAI & Autonomous Agents", subtitle: "Orchestration, RAG & LLM pipelines" },
@@ -53,23 +54,29 @@ const en = {
     demo: "Live Demo",
     items: [
       {
-        title: "Voice Assistant for Train Dashboards",
+        title: "Multi-Agent Decision & Orchestration System",
         description:
-          "SNCF PoC: control the on-board dashboard by voice, running locally under latency and connectivity constraints.",
+          "Automated market research assistant. Three specialized CrewAI agents (Researcher, Analyst, Writer) collaborate to turn a topic into a structured executive report, hosted on Azure AI Foundry.",
       },
       {
-        title: "GenAI / RAG Prototype",
+        title: "Advanced Chatbot on AWS",
         description:
-          "InnovQube: a RAG assistant that gives quick access to information inside a business SaaS, with automated data ingestion.",
+          "Production-grade assistant with Guardrails, prompt management and prompt caching, deployed with AWS CDK and traced with CloudWatch and X-Ray.",
       },
       {
-        title: "Market Research Studio",
+        title: "Pathforge: AI CV Tailoring",
         description:
-          "Multi-agent market watch assistant. A Researcher, an Analyst and a Writer agent produce a synthesized report.",
+          "Full-stack SaaS that generates and tailors a CV to a job offer with an LLM.",
       },
       {
         title: "Predictive Maintenance MLOps",
-        description: "End-to-end MLOps pipeline for industrial predictive maintenance: tracking, packaging, API and UI.",
+        description:
+          "Fault detection and diagnosis for industrial machines, exposed through a REST API and a web interface, with ML experiment tracking in MLflow.",
+      },
+      {
+        title: "Finger Count & Face Blur",
+        description:
+          "Interactive Streamlit app that counts raised fingers in a video and blurs faces to protect privacy, built with MediaPipe and OpenCV.",
       },
       {
         title: "This Portfolio on AWS",
@@ -87,14 +94,14 @@ const en = {
         company: "SNCF Voyageurs, CIM, Le Mans",
         period: "10/2025 - 08/2026",
         description:
-          "Designing a PoC of a voice AI assistant that gives access to train dashboard functions by voice. Defined the architecture and a local execution prototype under latency and connectivity constraints. Stack: Python, PyTorch, Ollama (Ministral 3-8B), Whisper Turbo, Tool Calling, Piper, Edge AI.",
+          "Designed and built a PoC of a local voice AI assistant on an industrial PC terminal to drive business interfaces by voice. Edge AI architecture reaching 300 to 500 ms overall latency and about 90% command success, with a fully offline voice chain (Whisper Turbo STT, Ministral 3-8B LLM with Tool Calling, Piper TTS). Stack: Python, PyTorch, Ollama (Ministral 3-8B), Whisper Turbo, Tool Calling, Piper, Edge AI.",
       },
       {
         title: "AI Intern",
         company: "InnovQube, Noisy-Le-Grand",
         period: "07/2025 - 09/2025",
         description:
-          "Built a GenAI/RAG prototype that makes information easier to reach inside the company's SaaS, and automated data collection (API calls) and ingestion. Stack: Python, Laravel, LangChain, RAG, LLMs, FastAPI, WebSockets, Prefect, PostgreSQL, Grist.",
+          "Designed a GenAI/RAG assistant prototype to integrate into the company's business SaaS (Laravel), and built an automated API-based pipeline that collected and prepared about 1,000 documents. Stack: Python, FastAPI, LangChain, RAG, ChromaDB, Prefect, PostgreSQL, Laravel.",
       },
       {
         title: "Engineering Degree, Big Data and Machine Learning",
@@ -117,7 +124,7 @@ const en = {
     subtitle: "Let's work together",
     infoTitle: "Contact Information",
     statusTitle: "Current Status",
-    status: "Looking for a full-time AI/ML engineer role starting September 2026",
+    status: "Looking for an AI/ML engineer role (CDD or CDI) starting September 2027, flexible on timing",
     form: {
       title: "Send Me a Message",
       name: "Your Name",
@@ -126,8 +133,12 @@ const en = {
       message: "Your Message",
       send: "Send Message",
       sending: "Sending...",
-      toastTitle: "Message sent!",
-      toastDescription: "Thanks for reaching out. I'll get back to you soon.",
+      toastTitle: "Opening your email app",
+      toastDescription: "Review the draft and press send in your email app.",
+      fallback: "Nothing opened? Write to me directly at",
+      copy: "Copy address",
+      copied: "Address copied",
+      mailBodyFrom: "From",
     },
   },
   footer: { rights: "All rights reserved." },
@@ -157,15 +168,15 @@ const fr: Dictionary = {
   about: {
     title: "À propos",
     subtitle: "Mon parcours",
-    status: "En alternance jusqu'en 08/2026",
+    status: "Ingénieur diplômé · Disponible",
     paragraphs: [
       "Ingénieur IA/ML spécialisé en IA générative, systèmes multi-agents et MLOps. J'aime transformer des besoins métier en prototypes fonctionnels, puis les rendre assez fiables pour la production.",
-      "Je termine la majeure Big Data and Machine Learning à l'EFREI Paris, après des classes préparatoires (MPSI / MP*) à l'INP-HB de Yamoussoukro. Je travaille actuellement chez SNCF Voyageurs sur un assistant vocal pour le tableau de bord des trains, et j'ai passé quatre mois à l'Asia Pacific University de Kuala Lumpur.",
+      "Diplômé de l'EFREI Paris (majeure Big Data and Machine Learning), après des classes préparatoires (MPSI / MP*) à l'INP-HB de Yamoussoukro. Je viens de terminer mon alternance chez SNCF Voyageurs, où j'ai développé un assistant vocal local pour le tableau de bord des trains, et j'ai passé quatre mois à l'Asia Pacific University de Kuala Lumpur.",
       "En dehors du travail, je fais de la veille IA, je participe à des compétitions data (IA PAU) et je joue de la guitare. Je prépare la certification AWS Certified Generative AI Developer – Professional.",
     ],
     labels: { name: "Nom", email: "E-mail", location: "Localisation", availability: "Disponibilité" },
     location: "Île-de-France / Le Mans, France",
-    availability: "Disponible à partir de 09/2026",
+    availability: "Recherche CDD ou CDI pour 09/2027, flexible sur la date",
     download: "Télécharger mon CV",
   },
   skills: {
@@ -173,6 +184,7 @@ const fr: Dictionary = {
     subtitle: "Les outils avec lesquels je construis des systèmes d'IA",
     core: "clé",
     coreSr: "Compétence clé :",
+    levels: ["Notions", "Pratique", "Maîtrise"] as [string, string, string],
     listLabel: "compétences",
     categories: [
       { title: "IA générative & agents autonomes", subtitle: "Orchestration, RAG & pipelines LLM" },
@@ -188,24 +200,29 @@ const fr: Dictionary = {
     demo: "Démo",
     items: [
       {
-        title: "Assistant vocal pour tableau de bord train",
+        title: "Système multi-agent de décision et d'orchestration",
         description:
-          "PoC SNCF : piloter le tableau de bord embarqué à la voix, en exécution locale sous contraintes de latence et de connectivité.",
+          "Assistant d'études de marché automatisées. Trois agents CrewAI spécialisés (Chercheur, Analyste, Rédacteur) collaborent pour produire un rapport exécutif structuré à partir d'un sujet, hébergé sur Azure AI Foundry.",
       },
       {
-        title: "Prototype GenAI / RAG",
+        title: "Advanced Chatbot sur AWS",
         description:
-          "InnovQube : un assistant RAG qui donne un accès rapide aux informations d'un SaaS métier, avec ingestion automatisée des données.",
+          "Assistant de niveau production avec Guardrails, gestion et cache de prompts, déployé avec AWS CDK et tracé avec CloudWatch et X-Ray.",
       },
       {
-        title: "Market Research Studio",
+        title: "Pathforge : adaptation de CV par IA",
         description:
-          "Assistant multi-agent de veille marché. Des agents Chercheur, Analyste et Rédacteur produisent un rapport de synthèse.",
+          "SaaS full-stack qui génère et adapte un CV à une offre d'emploi grâce à un LLM.",
       },
       {
         title: "Maintenance prédictive MLOps",
         description:
-          "Pipeline MLOps de bout en bout pour la maintenance prédictive industrielle : suivi, packaging, API et interface.",
+          "Détection et diagnostic de pannes de machines industrielles, exposés via une API REST et une interface web, avec suivi des expériences ML dans MLflow.",
+      },
+      {
+        title: "Comptage de doigts et floutage de visages",
+        description:
+          "Application Streamlit interactive qui compte les doigts levés dans une vidéo et floute les visages pour protéger la vie privée, avec MediaPipe et OpenCV.",
       },
       {
         title: "Ce portfolio sur AWS",
@@ -223,14 +240,14 @@ const fr: Dictionary = {
         company: "SNCF Voyageurs, CIM, Le Mans",
         period: "10/2025 - 08/2026",
         description:
-          "Conception d'un PoC d'assistant vocal IA qui donne accès aux fonctionnalités du tableau de bord train par la voix. Conception de l'architecture et d'une maquette d'exécution locale sous contraintes de latence et de connectivité. Stack : Python, PyTorch, Ollama (Ministral 3-8B), Whisper Turbo, Tool Calling, Piper, Edge AI.",
+          "Conception et développement d'un PoC d'assistant vocal IA local sur terminal PC industriel pour piloter des interfaces métier à la voix. Architecture Edge AI atteignant 300 à 500 ms de latence globale et environ 90 % de commandes réussies, avec une chaîne vocale 100 % hors ligne (STT Whisper Turbo, LLM Ministral 3-8B avec Tool Calling, TTS Piper). Stack : Python, PyTorch, Ollama (Ministral 3-8B), Whisper Turbo, Tool Calling, Piper, Edge AI.",
       },
       {
         title: "Stagiaire IA",
         company: "InnovQube, Noisy-Le-Grand",
         period: "07/2025 - 09/2025",
         description:
-          "Conception d'un prototype GenAI/RAG qui facilite l'accès aux informations via le SaaS métier, et automatisation de la collecte (appels API) et de l'ingestion des données. Stack : Python, Laravel, LangChain, RAG, LLMs, FastAPI, WebSockets, Prefect, PostgreSQL, Grist.",
+          "Conception d'un prototype d'assistant GenAI/RAG à intégrer au SaaS métier (Laravel), et d'un pipeline automatisé par appels API qui a collecté et préparé environ 1 000 documents. Stack : Python, FastAPI, LangChain, RAG, ChromaDB, Prefect, PostgreSQL, Laravel.",
       },
       {
         title: "École d'ingénieur, majeure Big Data and Machine Learning",
@@ -253,7 +270,7 @@ const fr: Dictionary = {
     subtitle: "Travaillons ensemble",
     infoTitle: "Coordonnées",
     statusTitle: "Situation actuelle",
-    status: "À la recherche d'un poste d'ingénieur IA/ML en CDI à partir de septembre 2026",
+    status: "À la recherche d'un poste d'ingénieur IA/ML (CDD ou CDI) à partir de septembre 2027, flexible sur le calendrier",
     form: {
       title: "M'envoyer un message",
       name: "Votre nom",
@@ -262,8 +279,12 @@ const fr: Dictionary = {
       message: "Votre message",
       send: "Envoyer",
       sending: "Envoi...",
-      toastTitle: "Message envoyé !",
-      toastDescription: "Merci pour votre message. Je vous réponds rapidement.",
+      toastTitle: "Ouverture de votre messagerie",
+      toastDescription: "Relisez le brouillon et envoyez-le depuis votre messagerie.",
+      fallback: "Rien ne s'est ouvert ? Écrivez-moi directement à",
+      copy: "Copier l'adresse",
+      copied: "Adresse copiée",
+      mailBodyFrom: "De la part de",
     },
   },
   footer: { rights: "Tous droits réservés." },

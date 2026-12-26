@@ -23,7 +23,7 @@ export function CreativeHero() {
       canvas.width = rect.width * devicePixelRatio
       canvas.height = rect.height * devicePixelRatio
 
-      ctx.scale(devicePixelRatio, devicePixelRatio)
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
     }
 
     setCanvasDimensions()
@@ -35,11 +35,12 @@ export function CreativeHero() {
     let targetX = 0
     let targetY = 0
 
-    window.addEventListener("mousemove", (e) => {
+    const onMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
       targetX = e.clientX - rect.left
       targetY = e.clientY - rect.top
-    })
+    }
+    window.addEventListener("mousemove", onMouseMove)
 
     // Particle class
     class Particle {
@@ -130,6 +131,7 @@ export function CreativeHero() {
 
     init()
 
+    let frameId = 0
     // Animation loop
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -160,7 +162,7 @@ export function CreativeHero() {
         }
       }
 
-      requestAnimationFrame(animate)
+      frameId = requestAnimationFrame(animate)
     }
 
     animate()
@@ -169,6 +171,8 @@ export function CreativeHero() {
     window.addEventListener("resize", init)
 
     return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener("mousemove", onMouseMove)
       window.removeEventListener("resize", setCanvasDimensions)
       window.removeEventListener("resize", init)
     }

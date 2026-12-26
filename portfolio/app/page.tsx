@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
 import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react"
@@ -18,34 +18,46 @@ import { LanguageToggle } from "@/components/language-toggle"
 import { useLanguage } from "@/lib/i18n"
 
 // Données non traduites des projets (même ordre que t.projects.items)
-const PROJECTS = [
+// Données non traduites des projets (même ordre que t.projects.items)
+// demoUrl et image sont optionnels : pas de bouton démo / visuel par défaut s'ils manquent.
+const PROJECTS: {
+  tags: string[]
+  repoUrl?: string
+  demoUrl?: string
+  image?: string
+  video?: string
+}[] = [
   {
-    tags: ["Python", "PyTorch", "Ollama", "Whisper", "Piper"],
-    demoUrl: "https://github.com/Samuel-engineer",
-    repoUrl: "https://github.com/Samuel-engineer",
-  },
-  {
-    tags: ["LangChain", "RAG", "FastAPI", "Prefect", "PostgreSQL"],
-    demoUrl: "https://github.com/Samuel-engineer",
-    repoUrl: "https://github.com/Samuel-engineer",
-  },
-  {
-    tags: ["CrewAI", "GPT-4o", "Azure AI Foundry", "Streamlit"],
-    demoUrl: "https://github.com/Samuel-engineer",
+    tags: ["CrewAI", "Azure AI Foundry", "GPT-4o", "Streamlit"],
     repoUrl: "https://github.com/Samuel-engineer/agentic_market_researcher",
   },
   {
+    tags: ["AWS Bedrock", "AWS CDK", "Guardrails", "X-Ray", "FastAPI", "Pytest"],
+    repoUrl: "https://github.com/Samuel-engineer/advanced_chatbot",
+    demoUrl: "https://master.d1wjg8m2v1mc12.amplifyapp.com/login",
+    image: "/images/chatbot_thumbnail.png",
+  },
+  {
+    tags: ["Python", "LLM", "FastAPI", "React", "Redis", "Supabase"],
+    demoUrl: "https://pathforge-t3fk.vercel.app/",
+    image: "/images/pathforge_thumbnail.png",
+  },
+  {
     tags: ["MLflow", "Docker", "FastAPI", "React"],
-    demoUrl: "https://github.com/Samuel-engineer",
     repoUrl: "https://github.com/Samuel-engineer/maintenance_mlops",
+  },
+  {
+    tags: ["Streamlit", "MediaPipe", "OpenCV", "Python"],
+    repoUrl: "https://github.com/Samuel-engineer/FingerCount-and-FaceAnonymization",
+    video: "/videos/demo-video.mp4",
   },
   {
     tags: ["Next.js", "AWS Amplify", "AWS CDK", "GitHub Actions"],
     demoUrl: "https://main.d1pak3r2dr315a.amplifyapp.com/",
     repoUrl: "https://github.com/Samuel-engineer/portfolio",
+    image: "/images/portfolio_thumbnail.png",
   },
 ]
-
 const SOCIAL_LINKS = [
   { href: "https://github.com/Samuel-engineer", label: "GitHub", icon: Github, external: true },
   { href: "https://www.linkedin.com/in/samuelb-tan", label: "LinkedIn", icon: Linkedin, external: true },
@@ -134,7 +146,7 @@ export default function Portfolio() {
         <div className="container relative z-10">
           <SectionHeading title={t.about.title} subtitle={t.about.subtitle} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch mt-16">
             <div className="relative">
               <div className="absolute -inset-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-indigo-500/10 blur-xl opacity-70"></div>
               <div className="relative aspect-square rounded-xl overflow-hidden border border-slate-800">
@@ -153,7 +165,7 @@ export default function Portfolio() {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="h-full">
               <GlassmorphicCard>
                 {t.about.paragraphs.map((paragraph, index) => (
                   <p key={index} className={`text-lg text-slate-300 ${index > 0 ? "mt-4" : ""}`}>
@@ -163,26 +175,26 @@ export default function Portfolio() {
 
                 <div className="grid grid-cols-2 gap-4 mt-8">
                   <div className="space-y-1">
-                    <div className="text-sm text-slate-500">{t.about.labels.name}</div>
+                    <div className="text-sm text-slate-400">{t.about.labels.name}</div>
                     <div className="font-medium">Toaly Samuel Boris TAN</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm text-slate-500">{t.about.labels.email}</div>
+                    <div className="text-sm text-slate-400">{t.about.labels.email}</div>
                     <div className="font-medium">samuel-tan@outlook.fr</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm text-slate-500">{t.about.labels.location}</div>
+                    <div className="text-sm text-slate-400">{t.about.labels.location}</div>
                     <div className="font-medium">{t.about.location}</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm text-slate-500">{t.about.labels.availability}</div>
+                    <div className="text-sm text-slate-400">{t.about.labels.availability}</div>
                     <div className="font-medium text-emerald-500">{t.about.availability}</div>
                   </div>
                 </div>
 
                 <div className="mt-8">
                   <Button asChild variant="accent" size="lg">
-                    <a href="/cv/cv_samuel_tan.pdf" download="CV_Samuel_TAN.pdf">
+                    <a href="/cv/cv_ing%C3%A9nieur.pdf" download="CV_Samuel_TAN.pdf">
                       <Download /> {t.about.download}
                     </a>
                   </Button>
@@ -212,11 +224,12 @@ export default function Portfolio() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
             {PROJECTS.map((project, index) => (
               <ProjectCard
-                key={project.repoUrl + index}
+                key={index}
                 title={t.projects.items[index].title}
                 description={t.projects.items[index].description}
                 tags={project.tags}
-                image="/placeholder.svg?height=400&width=600"
+                image={project.image}
+                video={project.video}
                 demoUrl={project.demoUrl}
                 repoUrl={project.repoUrl}
               />
@@ -241,7 +254,7 @@ export default function Portfolio() {
         <div className="container relative z-10">
           <SectionHeading title={t.contact.title} subtitle={t.contact.subtitle} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch mt-16">
             <GlassmorphicCard>
               <h3 className="text-2xl font-bold mb-6">{t.contact.infoTitle}</h3>
               <div className="space-y-6">
@@ -250,7 +263,7 @@ export default function Portfolio() {
                     <Mail className="h-5 w-5 text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-sm text-slate-500">{t.about.labels.email}</div>
+                    <div className="text-sm text-slate-400">{t.about.labels.email}</div>
                     <div className="font-medium">samuel-tan@outlook.fr</div>
                   </div>
                 </div>
@@ -259,7 +272,7 @@ export default function Portfolio() {
                     <Linkedin className="h-5 w-5 text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-sm text-slate-500">LinkedIn</div>
+                    <div className="text-sm text-slate-400">LinkedIn</div>
                     <div className="font-medium">linkedin.com/in/samuelb-tan</div>
                   </div>
                 </div>
@@ -268,7 +281,7 @@ export default function Portfolio() {
                     <Github className="h-5 w-5 text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-sm text-slate-500">GitHub</div>
+                    <div className="text-sm text-slate-400">GitHub</div>
                     <div className="font-medium">github.com/Samuel-engineer</div>
                   </div>
                 </div>
@@ -296,7 +309,7 @@ export default function Portfolio() {
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">Samuel</span>
               <span className="text-white">TAN</span>
             </Link>
-            <p className="text-sm text-slate-500 mt-2">
+            <p className="text-sm text-slate-400 mt-2">
               © {new Date().getFullYear()} Samuel Boris TAN. {t.footer.rights}
             </p>
           </div>

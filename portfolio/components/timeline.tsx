@@ -1,8 +1,16 @@
-"use client"
+﻿"use client"
 
 import { motion } from "framer-motion"
 import { useMobile } from "@/hooks/use-mobile"
 import { useLanguage } from "@/lib/i18n"
+
+// Logos dans le même ordre que t.experience.items. `fit` règle le cadrage de chaque fichier.
+const LOGOS: { src: string; fit: string }[] = [
+  { src: "/images/sncf_logo.png", fit: "origin-left scale-[1.18] object-cover object-left" },
+  { src: "/images/innovqube_logo.png", fit: "object-cover" },
+  { src: "/images/efrei_logo.png", fit: "object-contain scale-[1.3]" },
+  { src: "/images/inphb_logo.png", fit: "object-contain p-1" },
+]
 
 export function Timeline() {
   const isMobile = useMobile()
@@ -32,7 +40,18 @@ export function Timeline() {
             <div className="relative overflow-hidden rounded-xl bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 p-6 transition-all duration-300 hover:border-blue-500/50">
 
               <div className="relative">
-                <h3 className="text-xl font-bold">{experience.title}</h3>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <h3 className="text-xl font-bold">{experience.title}</h3>
+                  {LOGOS[index] && (
+                    <div className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700/50 bg-white">
+                      <img
+                        src={LOGOS[index].src}
+                        alt={experience.company.split(",")[0]}
+                        className={`h-full w-full ${LOGOS[index].fit}`}
+                      />
+                    </div>
+                  )}
+                </div>
                 <div className="text-slate-400 mb-4">
                   {experience.company} | <span className="font-mono text-sm">{experience.period}</span>
                 </div>

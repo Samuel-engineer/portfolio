@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import type { LucideIcon } from "lucide-react"
 import { Brain, BrainCircuit, Cloud, Database } from "lucide-react"
@@ -26,11 +26,13 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "Orchestration, RAG & LLM pipelines",
     icon: BrainCircuit,
     skills: [
-      { name: "RAG", level: 90, core: true },
-      { name: "LangChain", level: 85, core: true },
-      { name: "CrewAI", level: 80 },
-      { name: "Hugging Face", level: 75 },
-      { name: "Ollama", level: 80 },
+      { name: "RAG", level: 40 },
+      { name: "LangChain", level: 10 },
+      { name: "CrewAI", level: 10 },
+      { name: "Hugging Face", level: 40 },
+      { name: "Ollama", level: 40 },
+      { name: "Strands Agents", level: 20 },
+      { name: "Guardrails & Prompt Caching", level: 15 },
     ],
   },
   {
@@ -38,11 +40,12 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "Serverless, deployment & observability",
     icon: Cloud,
     skills: [
-      { name: "AWS (Bedrock, Lambda, S3)", level: 70, core: true },
-      { name: "AWS CDK", level: 70 },
-      { name: "Azure", level: 70 },
-      { name: "Docker", level: 80 },
-      { name: "CI/CD & Git", level: 80 },
+      { name: "AWS (Bedrock, Lambda, S3)", level: 30 },
+      { name: "AWS CDK", level: 40 },
+      { name: "CloudWatch & X-Ray", level: 20 },
+      { name: "Azure", level: 30 },
+      { name: "Docker", level: 40 },
+      { name: "CI/CD & Git", level: 30 },
     ],
   },
   {
@@ -50,10 +53,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "Modeling, training & tracking",
     icon: Brain,
     skills: [
-      { name: "Python", level: 90, core: true },
-      { name: "PyTorch", level: 75 },
-      { name: "Scikit-Learn", level: 80 },
-      { name: "MLflow", level: 80 },
+      { name: "Python", level: 70, core: true },
+      { name: "PyTorch", level: 40 },
+      { name: "Scikit-Learn", level: 30 },
+      { name: "MLflow", level: 30 },
+      { name: "Pytest", level: 15 },
     ],
   },
   {
@@ -61,15 +65,22 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "High-performance APIs & persistence",
     icon: Database,
     skills: [
-      { name: "FastAPI", level: 85, core: true },
-      { name: "PostgreSQL", level: 75 },
-      { name: "DynamoDB", level: 70 },
-      { name: "Redis", level: 70 },
+      { name: "FastAPI", level: 40 },
+      { name: "PostgreSQL", level: 30 },
+      { name: "ChromaDB", level: 20 },
+      { name: "OpenSearch Serverless", level: 30 },
+      { name: "Redis", level: 30 },
     ],
   },
 ]
 
+// Niveau en 3 paliers : 1 = notions (<= 20), 2 = pratique (<= 40), 3 = maîtrise (> 40)
+function toRank(level: number): 1 | 2 | 3 {
+  return level <= 20 ? 1 : level <= 40 ? 2 : 3
+}
+
 function SkillRow({ name, level, core }: SkillItem) {
+  const rank = toRank(level)
   const { t } = useLanguage()
   return (
     <li className="group/skill -m-2 rounded-lg border border-transparent p-2 transition-colors duration-200 hover:border-blue-500/50 hover:bg-blue-500/[0.06]">
@@ -86,22 +97,24 @@ function SkillRow({ name, level, core }: SkillItem) {
             {t.skills.core}
           </span>
         )}
-        <span className="ml-auto font-mono tabular-nums text-slate-300">{level}%</span>
+        <span className="ml-auto font-mono text-xs text-slate-300">{t.skills.levels[rank - 1]}</span>
       </div>
 
-      <div className="relative h-1.5 rounded-full bg-slate-700/60" aria-hidden="true">
-        <motion.div
-          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-400"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          {/* Curseur visible au survol */}
-          <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 scale-0 rounded-full border border-sky-200 bg-white shadow-[0_0_10px_rgba(56,189,248,0.7)] transition-transform duration-200 group-hover/skill:scale-100" />
-        </motion.div>
-      </div>
-    </li>
+      <div className="flex gap-1.5" aria-hidden="true">
+        {[1, 2, 3].map((step) => (
+          <motion.span
+            key={step}
+            className={`h-1.5 flex-1 rounded-full ${
+              step <= rank ? "bg-gradient-to-r from-blue-600 to-sky-400" : "bg-slate-700/60"
+            }`}
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.4, delay: 0.1 + step * 0.1 }}
+            viewport={{ once: true }}
+            style={{ originX: 0 }}
+          />
+        ))}
+      </div>    </li>
   )
 }
 

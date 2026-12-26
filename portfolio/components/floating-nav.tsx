@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -91,7 +91,7 @@ export function FloatingNav() {
                 </Link>
               ))}
               <Button asChild size="sm" variant="accent" className="ml-2">
-                <a href="/cv/cv_samuel_tan.pdf" target="_blank" rel="noopener noreferrer">
+                <a href="/cv/cv_ing%C3%A9nieur.pdf" target="_blank" rel="noopener noreferrer">
                   {t.nav.resume}
                 </a>
               </Button>
@@ -121,7 +121,7 @@ export function FloatingNav() {
               </Link>
             ))}
             <Button asChild size="lg" variant="accent" className="mt-6">
-              <a href="/cv/cv_samuel_tan.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/cv/cv_ing%C3%A9nieur.pdf" target="_blank" rel="noopener noreferrer">
                 {t.nav.resume}
               </a>
             </Button>
