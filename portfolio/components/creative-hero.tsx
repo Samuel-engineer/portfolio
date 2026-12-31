@@ -1,17 +1,19 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 export function CreativeHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
+    const el = canvasRef.current
+    if (!el) return
+    const context = el.getContext("2d")
+    if (!context) return
+    // Constantes non nulles : conservent le typage dans les fonctions et classes ci-dessous
+    const canvas: HTMLCanvasElement = el
+    const ctx: CanvasRenderingContext2D = context
 
     let devicePixelRatio: number
 
@@ -179,13 +181,13 @@ export function CreativeHero() {
   }, [])
 
   return (
-    <motion.div
+    <m.div
       className="w-full h-[400px] md:h-[500px] relative"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
     >
       <canvas ref={canvasRef} className="w-full h-full" style={{ display: "block" }} />
-    </motion.div>
+    </m.div>
   )
 }

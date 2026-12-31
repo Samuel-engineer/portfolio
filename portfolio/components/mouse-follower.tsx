@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 export function MouseFollower() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
@@ -28,7 +28,7 @@ export function MouseFollower() {
 
   return (
     <>
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-50 mix-blend-difference"
         animate={{
           x: mousePosition.x - 16,
@@ -38,9 +38,9 @@ export function MouseFollower() {
         transition={{ type: "spring", damping: 20, stiffness: 300, mass: 0.5 }}
       >
         <div className="w-full h-full rounded-full bg-white opacity-50"></div>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-2 h-2 rounded-full bg-white pointer-events-none z-50"
         animate={{
           x: mousePosition.x - 1,

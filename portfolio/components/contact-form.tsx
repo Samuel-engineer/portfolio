@@ -1,8 +1,8 @@
-﻿"use client"
+"use client"
 
 import type React from "react"
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -43,7 +43,7 @@ export function ContactForm() {
   }
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -87,6 +87,6 @@ export function ContactForm() {
           </form>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }

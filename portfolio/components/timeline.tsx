@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
-import { motion } from "framer-motion"
+import Image from "next/image"
+import { m } from "framer-motion"
 import { useMobile } from "@/hooks/use-mobile"
 import { useLanguage } from "@/lib/i18n"
 
@@ -30,7 +31,7 @@ export function Timeline() {
           key={index}
           className={`relative z-10 flex items-center ${index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"}`}
         >
-          <motion.div
+          <m.div
             className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:pl-10" : "md:pr-10"}`}
             initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -44,9 +45,11 @@ export function Timeline() {
                   <h3 className="text-xl font-bold">{experience.title}</h3>
                   {LOGOS[index] && (
                     <div className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700/50 bg-white">
-                      <img
+                      <Image
                         src={LOGOS[index].src}
                         alt={experience.company.split(",")[0]}
+                        width={224}
+                        height={128}
                         className={`h-full w-full ${LOGOS[index].fit}`}
                       />
                     </div>
@@ -58,11 +61,11 @@ export function Timeline() {
                 <p className="text-slate-300">{experience.description}</p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {!isMobile && (
             <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
-              <motion.div
+              <m.div
                 className="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 z-10 flex items-center justify-center"
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
@@ -70,7 +73,7 @@ export function Timeline() {
                 viewport={{ once: true }}
               >
                 <div className="w-2 h-2 rounded-full bg-white"></div>
-              </motion.div>
+              </m.div>
             </div>
           )}
         </div>

@@ -1,8 +1,8 @@
-﻿"use client"
+"use client"
 
 import type { LucideIcon } from "lucide-react"
 import { Brain, BrainCircuit, Cloud, Database } from "lucide-react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 import { useLanguage } from "@/lib/i18n"
 
@@ -102,7 +102,7 @@ function SkillRow({ name, level, core }: SkillItem) {
 
       <div className="flex gap-1.5" aria-hidden="true">
         {[1, 2, 3].map((step) => (
-          <motion.span
+          <m.span
             key={step}
             className={`h-1.5 flex-1 rounded-full ${
               step <= rank ? "bg-gradient-to-r from-blue-600 to-sky-400" : "bg-slate-700/60"
@@ -125,7 +125,7 @@ export function SkillCategories() {
       {SKILL_CATEGORIES.map(({ icon: Icon, skills }, index) => {
         const { title, subtitle } = t.skills.categories[index]
         return (
-        <motion.div
+        <m.div
           key={title}
           className="group rounded-2xl border border-slate-700/60 bg-gradient-to-b from-slate-800/60 to-slate-800/30 p-6 shadow-xl shadow-black/20 backdrop-blur-sm transition-colors duration-300 hover:border-blue-500/40 sm:p-7"
           initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ export function SkillCategories() {
               <SkillRow key={skill.name} {...skill} />
             ))}
           </ul>
-        </motion.div>
+        </m.div>
         )
       })}
     </div>

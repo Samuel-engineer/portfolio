@@ -1,9 +1,10 @@
-﻿"use client"
+"use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowUpRight, Github, Layers } from "lucide-react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useLanguage } from "@/lib/i18n"
@@ -23,11 +24,24 @@ const MEDIA_CLASS = "h-full w-full object-cover object-top transition-transform 
 
 export function ProjectCard({ title, description, tags, image, video, demoUrl, repoUrl }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const { t } = useLanguage()
+  // La vidéo ne se charge et ne joue que lorsqu'elle est visible à l'écran.
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void el.play().catch(() => {})
+      else el.pause()
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [video])
+
   const zoom = isHovered ? "scale-105" : "scale-100"
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -42,18 +56,24 @@ export function ProjectCard({ title, description, tags, image, video, demoUrl, r
         <div className="relative aspect-video overflow-hidden border-b border-slate-700/50 bg-slate-900">
           {video ? (
             <video
+              ref={videoRef}
               src={video}
               poster={image}
               aria-label={title}
-              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               className={`${MEDIA_CLASS} ${zoom}`}
             />
           ) : image ? (
-            <img src={image} alt={title} className={`${MEDIA_CLASS} ${zoom}`} />
+            <Image
+              src={image}
+              alt={title}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className={`${MEDIA_CLASS} ${zoom}`}
+            />
           ) : (
             // Pas de visuel : fond sombre aux couleurs du site, avec les technologies principales.
             <div
@@ -103,6 +123,6 @@ export function ProjectCard({ title, description, tags, image, video, demoUrl, r
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }

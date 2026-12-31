@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -35,12 +36,12 @@ const PROJECTS: {
     tags: ["AWS Bedrock", "AWS CDK", "Guardrails", "X-Ray", "FastAPI", "Pytest"],
     repoUrl: "https://github.com/Samuel-engineer/advanced_chatbot",
     demoUrl: "https://master.d1wjg8m2v1mc12.amplifyapp.com/login",
-    image: "/images/chatbot_thumbnail.png",
+    image: "/images/chatbot_thumbnail.webp",
   },
   {
     tags: ["Python", "LLM", "FastAPI", "React", "Redis", "Supabase"],
     demoUrl: "https://pathforge-t3fk.vercel.app/",
-    image: "/images/pathforge_thumbnail.png",
+    image: "/images/pathforge_thumbnail.webp",
   },
   {
     tags: ["MLflow", "Docker", "FastAPI", "React"],
@@ -55,7 +56,7 @@ const PROJECTS: {
     tags: ["Next.js", "AWS Amplify", "AWS CDK", "GitHub Actions"],
     demoUrl: "https://main.d1pak3r2dr315a.amplifyapp.com/",
     repoUrl: "https://github.com/Samuel-engineer/portfolio",
-    image: "/images/portfolio_thumbnail.png",
+    image: "/images/portfolio_thumbnail.webp",
   },
 ]
 const SOCIAL_LINKS = [
@@ -150,10 +151,12 @@ export default function Portfolio() {
             <div className="relative">
               <div className="absolute -inset-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-indigo-500/10 blur-xl opacity-70"></div>
               <div className="relative aspect-square rounded-xl overflow-hidden border border-slate-800">
-                <img
-                  src="/images/author.jpg?height=600&width=600"
+                <Image
+                  src="/images/author.jpg"
                   alt="Samuel Boris TAN"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 w-full p-6">

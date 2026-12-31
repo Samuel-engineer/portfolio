@@ -1,8 +1,8 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -45,7 +45,7 @@ export function FloatingNav() {
 
   return (
     <>
-      <motion.div
+      <m.div
         className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 ${isVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         initial={{ y: -100 }}
         animate={{ y: isVisible ? 0 : -100 }}
@@ -99,11 +99,11 @@ export function FloatingNav() {
             </div>
           )}
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Mobile menu */}
       {isMobile && (
-        <motion.div
+        <m.div
           className={`fixed inset-0 z-40 bg-black/90 backdrop-blur-md ${isOpen ? "block" : "hidden"}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: isOpen ? 1 : 0 }}
@@ -126,7 +126,7 @@ export function FloatingNav() {
               </a>
             </Button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </>
   )

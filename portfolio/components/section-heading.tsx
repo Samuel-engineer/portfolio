@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 
 interface SectionHeadingProps {
   title: string
@@ -10,7 +10,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
     <div className="text-center space-y-4">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -22,9 +22,9 @@ export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
             <span className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/10 to-indigo-500/10 animate-pulse"></span>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
-      <motion.h2
+      <m.h2
         className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -32,9 +32,9 @@ export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
         viewport={{ once: true }}
       >
         {title}
-      </motion.h2>
+      </m.h2>
 
-      <motion.div
+      <m.div
         className="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full mx-auto mt-6"
         initial={{ opacity: 0, scale: 0 }}
         whileInView={{ opacity: 1, scale: 1 }}
